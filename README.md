@@ -100,11 +100,11 @@ To stop the QEMU guest cleanly after a run: `tmux send-keys -t qnxvm C-a x`.
 .
 ├── Makefile                     # Top-level targets: build, check, clean, repro, repro-rebuild, table, plots
 ├── README.md                    # Project overview, real results, repro guide, TCG caveat
-├── STATUS.md                    # Toolchain setup + Round 3 build log
+├── LICENSE                      # MIT license
+├── LICENSE-STEP.md              # How the license was added
 ├── src/
 │   ├── jitter_probe.c           # QNX-native C probe (MsgSend/MsgReceive, SCHED_FIFO, ClockCycles, PI mutex)
-│   ├── Makefile                 # Cross-compile with qcc -Vgcc_ntox86_64 -Wall -Wextra -O2
-│   └── jitter_probe             # Compiled QNX 8.0 x86-64 ELF64 PIE binary
+│   └── Makefile                 # Cross-compile with qcc -Vgcc_ntox86_64 -Wall -Wextra -O2
 ├── scripts/
 │   └── repro.sh                 # Executable end-to-end build/boot/run/copy/plot script
 ├── host/
@@ -118,9 +118,7 @@ To stop the QEMU guest cleanly after a run: `tmux send-keys -t qnxvm C-a x`.
 │       ├── SYNTHETIC_plain.csv
 │       └── SYNTHETIC_pi.csv
 ├── vm/
-│   ├── run.sh                   # Launches QNX 8.0 QEMU x86_64 guest (TCG, SSH forwarded on localhost:2222)
-│   ├── local/                   # mkqnximage configuration and sshd-auth snippets
-│   └── output/                  # Built QNX 8.0 QEMU image artifacts (ifs.bin, disk-qemu.vmdk)
+│   └── run.sh                   # Launches QNX 8.0 QEMU x86_64 guest (TCG, SSH forwarded on localhost:2222)
 └── docs/
     ├── METHODOLOGY.md           # Thread model, QNX primitives, metric definitions, TCG caveat
     ├── RESULTS.md               # Full real QNX 8.0 guest results table, interpretation, plots
@@ -129,5 +127,10 @@ To stop the QEMU guest cleanly after a run: `tmux send-keys -t qnxvm C-a x`.
     ├── DEVPOST.md               # Devpost submission copy draft and pre-submit checklist
     ├── real_timeseries.png      # Real guest latency time-series plot
     ├── real_cdf.png             # Real guest histogram + empirical CDF plot
-    └── real_summary.png         # Real guest p50/p95/p99/max bar chart
+    ├── real_summary.png         # Real guest p50/p95/p99/max bar chart
+    ├── synthetic_test_timeseries.png  # Synthetic-fixture pipeline check plot (not real data)
+    ├── synthetic_test_cdf.png         # Synthetic-fixture pipeline check plot (not real data)
+    └── synthetic_test_summary.png     # Synthetic-fixture pipeline check plot (not real data)
 ```
+
+Generated locally during reproduction and intentionally not in this repository: the compiled `src/jitter_probe` binary, the QNX image artifacts under `vm/output/` (`ifs.bin`, `disk-qemu.vmdk`), and machine-local mkqnximage/SSH configuration under `vm/local/`.
